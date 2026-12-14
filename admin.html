@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản trị | SAFE QUEST 70</title>
+  <link rel="stylesheet" href="css/safe-style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <main class="admin-screen">
+    <div class="admin-head">
+      <div><span class="eyebrow">Quản trị kết quả</span><h1 class="section-title">SAFE QUEST 70</h1><p id="adminIdentity" class="muted"></p></div>
+      <div style="display:flex;gap:8px"><a class="btn btn-ghost" href="/#home">Vào game</a><button class="btn btn-warn" id="logoutBtn">Đăng xuất</button></div>
+    </div>
+    <section class="admin-grid">
+      <aside class="glass admin-panel" id="userPanel">
+        <h2>Tạo tài khoản người chơi</h2>
+        <form id="createUserForm" class="admin-form">
+          <input id="newUsername" placeholder="Tên đăng nhập" required maxlength="50">
+          <input id="newDisplayName" placeholder="Họ tên học sinh" required maxlength="100">
+          <input id="newPassword" type="password" placeholder="Mật khẩu ít nhất 6 ký tự" required minlength="6">
+          <select id="newRole"><option value="player">Người chơi</option><option value="teacher">Giáo viên</option><option value="admin">Quản trị viên</option></select>
+          <button class="btn btn-primary" type="submit">TẠO TÀI KHOẢN</button>
+        </form>
+        <div id="createResult" class="muted" style="margin-top:10px"></div>
+      </aside>
+      <section class="glass admin-panel">
+        <h2>Danh sách tài khoản</h2>
+        <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Họ tên</th><th>Tên đăng nhập</th><th>Mật khẩu</th><th>Vai trò</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="usersBody"></tbody></table></div>
+        <div id="usersMessage" class="muted" style="margin-top:10px;min-height:18px"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px"><h2>Kết quả theo lượt chơi</h2><button class="btn btn-primary" id="downloadExcel">TẢI EXCEL .XLSX</button></div>
+        <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Thời gian</th><th>Họ tên</th><th>Tên đăng nhập</th><th>Ải</th><th>Điểm</th><th>Kết quả</th><th>Giây</th><th>Hành động</th></tr></thead><tbody id="resultsBody"></tbody></table></div>
+      </section>
+    </section>
+  </main>
+  <script src="js/admin.js"></script>
+  <script src="js/petals.js?v=2" defer></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#071733">
+<meta name="description" content="SAFE QUEST 70 - Hành trình chinh phục 70 ải an toàn. Game giáo dục kỹ năng sống dành cho học sinh THCS.">
+<title>SAFE QUEST 70 | Hành trình chinh phục 70 ải an toàn</title>
+<link rel="stylesheet" href="css/safe-style.css?v=13">
+</head>
+<body>
+<!-- Màn mở đầu hiện ngay khi trang bắt đầu tải; khi ứng dụng sẵn sàng,
+     khiên 3D thật sẽ được gắn vào đúng khung này. -->
+<div class="hero-splash" id="heroSplash" aria-label="Màn mở đầu: khiên an toàn 3D xoay một vòng rồi nở thành những cánh hoa">
+  <div class="hero-3d hero-3d-full" id="hero3dIntro">
+    <div class="hero-3d-fallback" aria-hidden="true">
+      <div class="hero-fallback-shield">
+        <svg viewBox="0 0 100 120" role="presentation">
+          <path d="M50 4 92 18v40c0 30-18 48-42 58C26 106 8 88 8 58V18Z" fill="#0b3166" stroke="#f5b83f" stroke-width="6"/>
+          <path d="M50 15 82 26v32c0 23-13 38-32 47-19-9-32-24-32-47V26Z" fill="#14559c" opacity=".62"/>
+          <path d="m29 57 14 14 28-31" fill="none" stroke="#ffd36e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <small>SAFE · SMART · STRONG</small>
+      </div>
+    </div>
+    <canvas class="hero3d-canvas" aria-hidden="true"></canvas>
+    <div class="hero-splash-head"><span class="eyebrow">MỞ ĐẦU HÀNH TRÌNH</span>
+      <strong>SAFE QUEST <em>70</em></strong><small>Khiên an toàn · 70 ải · 560 tình huống</small></div>
+    <span class="hero-3d-tag"><i></i> 3D · WEBGL</span>
+    <div class="hero-splash-caption">Khiên an toàn xoay 360° · rồi nở thành những cánh hoa</div>
+    <button class="hero-skip" id="heroSkip" type="button" onclick="window.__SAFEQUEST_SKIP_INTRO__=true;var s=document.getElementById('heroSplash');if(s){s.classList.add('is-leaving');}document.body.classList.remove('intro-lock');">Bỏ qua ›</button>
+  </div>
+</div>
+<script>
+/* Khóa cuộn khi màn mở đầu còn hiện; nếu JavaScript của game gặp sự cố,
+   tự gỡ màn mở đầu sau 15 giây để không chặn trang. */
+document.body.classList.add('intro-lock');
+setTimeout(function () {
+  var s = document.getElementById('heroSplash');
+  if (s && !s.classList.contains('is-leaving')) {
+    s.classList.add('is-leaving');
+    document.body.classList.remove('intro-lock');
+    setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 800);
+  }
+}, 15000);
+</script>
+<div class="aurora" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<div class="grid-overlay" aria-hidden="true"></div>
+<div class="petal-layer" id="petalLayer" aria-hidden="true"></div>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#home" aria-label="Về trang chủ">
+    <span class="brand-mark"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4" class="check"/></svg></span>
+    <span class="brand-text"><strong>SAFE QUEST <em>70</em></strong><small>Nhận diện nguy cơ · Làm chủ tình huống</small></span>
+  </a>
+  <div class="top-actions">
+    <div class="pill pill-score" title="Tổng điểm tích lũy"><span class="pill-ico">✦</span><span id="topScore">0</span><small>điểm</small></div>
+    <div class="pill pill-stage" title="Số ải đã vượt qua"><span class="pill-ico">⚑</span><span id="topCleared">0</span><small>/70 ải</small></div>
+    <a class="btn btn-ghost btn-sm" id="adminLink" href="/admin" hidden>QUẢN TRỊ</a>
+    <button class="icon-btn" id="soundBtn" title="Bật/tắt âm thanh" aria-label="Bật/tắt âm thanh"></button>
+    <button class="icon-btn" id="helpBtn" title="Hướng dẫn" aria-label="Hướng dẫn"></button>
+    <button class="btn btn-warn btn-sm" id="logoutBtn">ĐĂNG XUẤT</button>
+  </div>
+</header>
+
+<main id="app" aria-live="polite"></main>
+
+<!-- Modal dùng chung -->
+<div class="modal-backdrop" id="modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="Đóng">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="confetti-layer" id="confetti" aria-hidden="true"></div>
+
+<script>
+/* Trang chủ công khai: khách chưa đăng nhập vẫn xem được.
+   Chỉ khi bấm chơi mới chuyển sang trang đăng nhập/đăng ký. */
+(async function () {
+  window.SAFEQUEST_USER = null;
+  try {
+    const response = await fetch('/api/me', { credentials: 'same-origin' });
+    if (response.ok) {
+      const data = await response.json();
+      window.SAFEQUEST_USER = data.user || null;
+    }
+  } catch (_) { /* mất mạng: vẫn hiển thị trang chủ ở chế độ khách */ }
+
+  const dataScript = document.createElement('script');
+  dataScript.src = 'js/safe-data.js?v=13';
+  dataScript.onload = function () {
+    const appScript = document.createElement('script');
+    appScript.src = 'js/safe-app.js?v=13';
+    document.body.appendChild(appScript);
+  };
+  document.body.appendChild(dataScript);
+})();
+</script>
+  <script src="js/petals.js?v=2" defer></script>
+</body>
+</html>

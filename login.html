@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#071733">
+  <title>Đăng nhập | SAFE QUEST 70</title>
+  <link rel="stylesheet" href="css/safe-style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <main class="auth-screen">
+    <section class="auth-card glass">
+      <div class="auth-brand">
+        <span class="brand-mark" aria-hidden="true">🛡️</span>
+        <span><b>SAFE QUEST 70</b><small>Hệ thống kỹ năng an toàn</small></span>
+      </div>
+
+      <span class="eyebrow">Chào mừng bạn đến với SAFE QUEST 70</span>
+      <h1>Đăng nhập để chơi</h1>
+      <p class="muted">Dùng tài khoản của bạn để tiếp tục hành trình. Tiến trình và điểm số được lưu riêng cho từng người chơi.</p>
+
+      <div id="authNotice" class="auth-notice" role="status" hidden></div>
+
+      <form id="loginForm" autocomplete="on" novalidate>
+        <label>Tên đăng nhập
+          <input id="username" name="username" autocomplete="username" required maxlength="50" placeholder="Ví dụ: hs_lop7a">
+        </label>
+        <label>Mật khẩu
+          <span class="pw-wrap">
+            <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Nhập mật khẩu">
+            <button type="button" class="pw-toggle" data-target="password" aria-label="Hiện mật khẩu">Hiện</button>
+          </span>
+        </label>
+        <div id="loginError" class="auth-error" role="alert"></div>
+        <button class="btn btn-primary btn-lg" id="loginBtn" type="submit">ĐĂNG NHẬP</button>
+      </form>
+
+      <p class="auth-alt">Chưa có tài khoản? <a href="/register">Đăng ký ngay</a></p>
+    </section>
+  </main>
+
+  <script src="js/auth.js?v=3"></script>
+  <script src="js/petals.js?v=2" defer></script>
+</body>
+</html>

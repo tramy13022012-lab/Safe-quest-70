@@ -1,0 +1,83 @@
+[build]
+  publish = "deploy"
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/login"
+  to = "/login.html"
+  status = 200
+
+[[redirects]]
+  from = "/register"
+  to = "/register.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin.html"
+  status = 200
+
+[[redirects]]
+  from = "/api/auth/register"
+  to = "/.netlify/functions/auth-register"
+  status = 200
+
+[[redirects]]
+  from = "/api/auth/login"
+  to = "/.netlify/functions/auth-login"
+  status = 200
+
+[[redirects]]
+  from = "/api/auth/logout"
+  to = "/.netlify/functions/auth-logout"
+  status = 200
+
+[[redirects]]
+  from = "/api/me"
+  to = "/.netlify/functions/auth-session"
+  status = 200
+
+[[redirects]]
+  from = "/api/progress"
+  to = "/.netlify/functions/progress"
+  status = 200
+
+[[redirects]]
+  from = "/api/results/attempt"
+  to = "/.netlify/functions/results-attempt"
+  status = 200
+
+[[redirects]]
+  from = "/api/results/mine"
+  to = "/.netlify/functions/results-mine"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/results.xlsx"
+  to = "/.netlify/functions/admin-results-xlsx"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/results"
+  to = "/.netlify/functions/admin-results"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/results/*"
+  to = "/.netlify/functions/admin-results"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/users"
+  to = "/.netlify/functions/admin-users"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/users/:id/attempts"
+  to = "/.netlify/functions/admin-user-attempts"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/users/*"
+  to = "/.netlify/functions/admin-users"
+  status = 200

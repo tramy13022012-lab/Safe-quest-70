@@ -1,0 +1,22 @@
+{
+  "name": "safe-quest-70",
+  "version": "2.0.0",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node test-fixes.js",
+    "deploy": "netlify deploy --prod --dir deploy"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^10.0.0",
+    "bcryptjs": "^3.0.2",
+    "better-sqlite3": "^11.10.0",
+    "cookie-parser": "^1.4.7",
+    "exceljs": "^4.4.0",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

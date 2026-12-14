@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#071733">
+  <title>Đăng ký tài khoản | SAFE QUEST 70</title>
+  <link rel="stylesheet" href="css/safe-style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <main class="auth-screen">
+    <section class="auth-card glass wide">
+      <div class="auth-brand">
+        <span class="brand-mark" aria-hidden="true">🛡️</span>
+        <span><b>SAFE QUEST 70</b><small>Hệ thống kỹ năng an toàn</small></span>
+      </div>
+
+      <span class="eyebrow">Tạo tài khoản người chơi</span>
+      <h1>Đăng ký tài khoản</h1>
+      <p class="muted">Điền thông tin bên dưới để tạo tài khoản. Sau khi đăng ký, bạn sẽ quay lại trang đăng nhập để bắt đầu chơi.</p>
+
+      <div id="registerNotice" class="auth-notice" role="status" hidden></div>
+
+      <form id="registerForm" autocomplete="on" novalidate>
+        <label>Họ và tên
+          <input id="fullName" name="fullName" autocomplete="name" required maxlength="100" placeholder="Ví dụ: Nguyễn Trà My">
+        </label>
+        <label>Tên đăng nhập
+          <input id="username" name="username" autocomplete="username" required maxlength="30" placeholder="Ví dụ: hs_lop7a">
+          <small class="auth-hint">Từ 3 đến 30 ký tự: chữ, số, dấu chấm, gạch dưới hoặc gạch ngang.</small>
+        </label>
+        <label>Mật khẩu
+          <span class="pw-wrap">
+            <input id="password" name="password" type="password" autocomplete="new-password" required placeholder="Ít nhất 8 ký tự">
+            <button type="button" class="pw-toggle" data-target="password" aria-label="Hiện mật khẩu">Hiện</button>
+          </span>
+          <small class="auth-hint">Ít nhất 8 ký tự, có ít nhất 1 chữ cái và 1 chữ số.</small>
+        </label>
+        <label>Xác nhận mật khẩu
+          <span class="pw-wrap">
+            <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" required placeholder="Nhập lại mật khẩu">
+            <button type="button" class="pw-toggle" data-target="confirmPassword" aria-label="Hiện mật khẩu">Hiện</button>
+          </span>
+        </label>
+        <label>Lớp <span class="auth-hint" style="font-weight:600">(không bắt buộc)</span>
+          <input id="className" name="className" autocomplete="off" maxlength="50" placeholder="Ví dụ: 7A">
+        </label>
+        <div id="registerError" class="auth-error" role="alert"></div>
+        <button class="btn btn-primary btn-lg" id="registerBtn" type="submit">ĐĂNG KÝ TÀI KHOẢN</button>
+      </form>
+
+      <p class="auth-alt">Đã có tài khoản? <a href="/login">Đăng nhập</a></p>
+    </section>
+  </main>
+
+  <script src="js/register.js?v=3"></script>
+  <script src="js/petals.js?v=2" defer></script>
+</body>
+</html>
